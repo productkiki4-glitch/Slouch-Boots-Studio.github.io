@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slouch Boots Studio - ร้านรองเท้าบูททรงย่นสุดชิค</title>
+    <style>
+        :root {
+            --primary-black: #111111;
+            --accent-red: #d90429;
+            --bg-pattern: radial-gradient(#000 12%, transparent 12%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Sukhumvit Set', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            background-image: var(--bg-pattern);
+            background-size: 24px 24px;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            border-bottom: 2px solid var(--primary-black);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: var(--primary-black);
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-black);
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-red);
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-weight: bold;
+            background: var(--primary-black);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+
+        .cart-count {
+            background: var(--accent-red);
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+
+        /* Container Main Page Content */
+        main {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            flex-grow: 1;
+            width: 100%;
+        }
+
+        .page-section {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            border: 1px solid #ddd;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Banner Hero */
+        .hero {
+            text-align: center;
+            padding: 50px 20px;
+            background: #fff;
+            border: 2px dashed var(--primary-black);
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 { font-size: 36px; margin-bottom: 10px; }
+        .hero p { font-size: 18px; color: #666; }
+
+        /* Product Cards & Filters */
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 18px;
+            border: 1px solid var(--primary-black);
+            background: #fff;
+            cursor: pointer;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-black);
+            color: #fff;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #fff;
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            background: #f9f9f9;
+        }
+
+        .product-info {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title { font-size: 16px; font-weight: bold; margin-bottom: 5px; }
+        .product-material { font-size: 13px; color: #777; margin-bottom: 8px; }
+        .product-price { font-size: 18px; color: var(--accent-red); font-weight: bold; margin-bottom: 15px; }
+
+        .btn-add-cart {
+            margin-top: auto;
+            width: 100%;
+            padding: 10px;
+            background: var(--primary-black);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-add-cart:hover { background: #333; }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        /* Order Summary & Cart */
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent-red);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        /* Toast Popup */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary-black);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 4px;
+            display: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a class="logo" onclick="showPage('home')">Slouch Boots</a>
+            <ul class="nav-links">
+                <li><a onclick="showPage('home')">หน้าหลัก</a></li>
+                <li><a onclick="showPage('products')">สินค้าทั้งหมด</a></li>
+                <li><a onclick="showPage('register')">สมัครสมาชิก</a></li>
+            </ul>
+            <div class="cart-icon" onclick="showPage('cart')">
+                🛒 ตะกร้า <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. หน้าหลัก (Home) -->
+        <section id="home" class="page-section active">
+            <div class="hero">
+                <h1>ยินดีต้อนรับสู่ Slouch Boots Studio</h1>
+                <p>ศูนย์รวมรองเท้าบูททรงย่น แฟชันแมตช์ง่ายทั้งแบบหนังเงาและแบบกำมะหยี่</p>
+                <button class="filter-btn active" style="margin-top: 15px;" onclick="showPage('products')">เลือกช้อปสินค้าเลย</button>
+            </div>
+            <h2>🔥 สินค้ารายการแนะนำ</h2>
+            <br>
+            <div class="product-grid" id="featuredGrid"></div>
+        </section>
+
+        <!-- 2. สมัครสมาชิก (Register) -->
+        <section id="register" class="page-section">
+            <h2 style="margin-bottom: 20px;">สมัครสมาชิกใหม่</h2>
+            <form id="registerForm" onsubmit="handleRegister(event)" style="max-width: 500px; margin: 0 auto;">
+                <div class="form-group">
+                    <label>ชื่อ-นามสกุล</label>
+                    <input type="text" required placeholder="กรอกชื่อและนามสกุล">
+                </div>
+                <div class="form-group">
+                    <label>อีเมล</label>
+                    <input type="email" required placeholder="example@email.com">
+                </div>
+                <div class="form-group">
+                    <label>รหัสผ่าน</label>
+                    <input type="password" required placeholder="กำหนดรหัสผ่าน">
+                </div>
+                <button type="submit" class="btn-submit" style="background: var(--primary-black);">ยืนยันการสมัครสมาชิก</button>
+            </form>
+        </section>
+
+        <!-- 3. หน้าสินค้า แบ่งหมวดหมู่ (Products Catalog) -->
+        <section id="products" class="page-section">
+            <h2>รายการสินค้าทั้งหมด</h2>
+            <br>
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterProducts('all')">ทั้งหมด</button>
+                <button class="filter-btn" onclick="filterProducts('leather')">รองเท้าหนังเงา (Leather)</button>
+                <button class="filter-btn" onclick="filterProducts('suede')">รองเท้ากำมะหยี่ (Suede)</button>
+            </div>
+            <div class="product-grid" id="productGrid"></div>
+        </section>
+
+        <!-- 4. สรุปการสั่งซื้อ และ การจัดส่ง (Cart & Checkout) -->
+        <section id="cart" class="page-section">
+            <h2>สรุปรายการสั่งซื้อ & จัดส่ง</h2>
+            <div id="cartContent">
+                <div id="cartItemsList"></div>
+                
+                <div class="summary-box">
+                    <h3>ข้อมูลการจัดส่ง</h3>
+                    <br>
+                    <form id="checkoutForm" onsubmit="handleCheckout(event)">
+                        <div class="form-group">
+                            <label>ชื่อผู้รับ</label>
+                            <input type="text" id="shipName" required placeholder="ชื่อ-นามสกุล">
+                        </div>
+                        <div class="form-group">
+                            <label>ที่อยู่จัดส่ง</label>
+                            <input type="text" id="shipAddress" required placeholder="บ้านเลขที่, ถนน, แขวง/ตำบล">
+                        </div>
+                        <div class="form-group">
+                            <label>รูปแบบการจัดส่ง</label>
+                            <select id="shippingMethod" onchange="updateTotal()">
+                                <option value="50">จัดส่งธรรมดา (50 บาท)</option>
+                                <option value="100">จัดส่งด่วน EMS (100 บาท)</option>
+                            </select>
+                        </div>
+                        
+                        <hr style="margin: 15px 0;">
+                        <div class="summary-row">
+                            <span>ราคาสินค้ารวม:</span>
+                            <span id="subtotalPrice">0 บาท</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>ค่าจัดส่ง:</span>
+                            <span id="shippingPrice">50 บาท</span>
+                        </div>
+                        <div class="summary-row" style="font-size: 20px; font-weight: bold; color: var(--accent-red);">
+                            <span>ยอดรวมสุทธิ:</span>
+                            <span id="grandTotalPrice">0 บาท</span>
+                        </div>
+                        <button type="submit" class="btn-submit">ยืนยันการสั่งซื้อ</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast">เพิ่มสินค้าลงในตะกร้าแล้ว!</div>
+
+    <script>
+        // ข้อมูลสินค้าอ้างอิงรูปภาพและสีที่คุณระบุ
+        const products = [
+            // หนังเงา: น้ำตาล, ดำ, แดง, ขาว
+            { id: 1, name: "Slouch Boots หนังเงา - สีน้ำตาลเข็มขัดไขว้", type: "leather", color: "สีน้ำตาล", price: 1890, image: "fashion nova brown buckle knee high boots_2.jpg" },
+            { id: 2, name: "Slouch Boots หนังเงา - สีดำสายรัดเข็มขัด", type: "leather", color: "สีดำ", price: 1990, image: "download (8)_2.jpg" },
+            { id: 3, name: "Slouch Boots หนังเงา - สีแดงไวน์ส้นตึก", type: "leather", color: "สีแดง", price: 2090, image: "download (9)_2.jpg" },
+            { id: 4, name: "Slouch Boots หนังเงา - สีขาวส้นสูงเข็มขัด", type: "leather", color: "สีขาว", price: 1890, image: "·˚ ༘ ꒱_2.jpg" },
+            
+            // กำมะหยี่/หนังกลับ: น้ำตาลเข้ม, น้ำตาลอ่อน, ดำ, แดง
+            { id: 5, name: "Slouch Boots กำมะหยี่ - สีน้ำตาลอ่อนส้นเตารีด", type: "suede", color: "สีน้ำตาลอ่อน", price: 1790, image: "download (10)_2.jpg" },
+            { id: 6, name: "Slouch Boots กำมะหยี่ - สีเทาเข้มทรงพับ", type: "suede", color: "สีน้ำตาลเข้ม", price: 1790, image: "download (11)_2.jpg" },
+            { id: 7, name: "Slouch Boots กำมะหยี่ - สีดำคลาสสิก", type: "suede", color: "สีดำ", price: 1690, image: "download (8)_2.jpg" },
+            { id: 8, name: "Slouch Boots กำมะหยี่ - สีแดงเบอร์กันดี", type: "suede", color: "สีแดง", price: 1790, image: "download (9)_2.jpg" }
+        ];
+
+        let cart = [];
+
+        // แสดงผลหน้าเพจ SPA
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // แสดงผลรายการสินค้า
+        function renderProducts(items, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = items.map(p => `
+                <div class="product-card">
+                    <img src="${p.image}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/300x300?text=Slouch+Boots'">
+                    <div class="product-info">
+                        <div class="product-title">${p.name}</div>
+                        <div class="product-material">ประเภท: ${p.type === 'leather' ? 'หนังเงา' : 'เนื้อกำมะหยี่'} | ${p.color}</div>
+                        <div class="product-price">${p.price.toLocaleString()} บาท</div>
+                        <button class="btn-add-cart" onclick="addToCart(${p.id})">เพิ่มลงตะกร้า</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ตัวกรองสินค้า
+        function filterProducts(type) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (type === 'all') {
+                renderProducts(products, 'productGrid');
+            } else {
+                const filtered = products.filter(p => p.type === type);
+                renderProducts(filtered, 'productGrid');
+            }
+        }
+
+        // ระบบตะกร้าสินค้า
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            cart.push(product);
+            document.getElementById('cartCount').innerText = cart.length;
+            showToast("เพิ่ม " + product.name + " ลงตะกร้าแล้ว!");
+            renderCart();
+        }
+
+        function renderCart() {
+            const list = document.getElementById('cartItemsList');
+            if(cart.length === 0) {
+                list.innerHTML = "<p style='text-align:center; padding: 20px;'>ไม่มีสินค้าในตะกร้า</p>";
+            } else {
+                list.innerHTML = cart.map((item, index) => `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${item.name}</strong>
+                            <div style="font-size: 12px; color: #666;">${item.color}</div>
+                        </div>
+                        <div>
+                            <span>${item.price.toLocaleString()} บาท</span>
+                            <button onclick="removeFromCart(${index})" style="margin-left:10px; color:red; border:none; background:none; cursor:pointer;">ลบ</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            updateTotal();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            document.getElementById('cartCount').innerText = cart.length;
+            renderCart();
+        }
+
+        function updateTotal() {
+            const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+            const shippingFee = parseInt(document.getElementById('shippingMethod').value) || 0;
+            const grandTotal = subtotal > 0 ? subtotal + shippingFee : 0;
+
+            document.getElementById('subtotalPrice').innerText = subtotal.toLocaleString() + " บาท";
+            document.getElementById('shippingPrice').innerText = (subtotal > 0 ? shippingFee : 0) + " บาท";
+            document.getElementById('grandTotalPrice').innerText = grandTotal.toLocaleString() + " บาท";
+        }
+
+        // Event Handlers
+        function handleRegister(e) {
+            e.preventDefault();
+            alert("สมัครสมาชิกสำเร็จ! ยินดีต้อนรับเข้าสู่ระบบ");
+            showPage('products');
+        }
+
+        function handleCheckout(e) {
+            e.preventDefault();
+            if(cart.length === 0) {
+                alert("กรุณาเลือกสินค้าลงตะกร้าก่อนสั่งซื้อครับ");
+                return;
+            }
+            alert("ขอบคุณสำหรับการสั่งซื้อ! คำสั่งซื้อของคุณอยู่ระหว่างการจัดส่ง");
+            cart = [];
+            document.getElementById('cartCount').innerText = 0;
+            renderCart();
+            showPage('home');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 2000);
+        }
+
+        // Initial Load
+        renderProducts(products, 'productGrid');
+        renderProducts(products.slice(0, 4), 'featuredGrid');
+        renderCart();
+    </script>
+</body>
+</html>
